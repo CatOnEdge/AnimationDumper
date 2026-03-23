@@ -794,8 +794,7 @@ do
     end
 end
 
-saveinstance = (function()
-    warn("No built-in saveinstance exists, using SynSaveInstance and wrapper...")
+saveinstance = (function
     if game:GetService("RunService"):IsStudio() then return function() error("Cannot run in Roblox Studio!") end end
     local Params = {
         RepoURL = "https://raw.githubusercontent.com/luau/SynSaveInstance/main/",
