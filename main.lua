@@ -1205,13 +1205,6 @@ Iris:Connect(function()
     end
 end)
 
---Anti AFK
-local VirtualUser = game:GetService("VirtualUser")
-LocalPlayer.Idled:Connect(function()
-    VirtualUser:CaptureController()
-    VirtualUser:ClickButton2(Vector2.new())
-end)
-
 UserInputService.InputBegan:Connect(function(input: InputObject, gameProcessedEvent: boolean)
     if not gameProcessedEvent then
         for _, keyCodeName in ipairs(Config.windowKeyCode:get()) do
