@@ -868,10 +868,11 @@ local function startDumping(): ()
     lastUpdatedTime = os.time()
 
     dumpThread = task.spawn(function()
-        while RunService.Heartbeat:Wait() do
+        while true do
             lastUpdatedTime = os.time()
-            for _, v in ipairs(workspace:GetDescendants()) do
-                if v:IsA("Animator") then
+            local Animators = workspace:QueryDescendants("Animator")
+            for _, v: Animator in ipairs(Animators) do
+                if v and v:IsA("Animator") then
                     local model = v:FindFirstAncestorOfClass("Model")
                     local modelName = "Unknown"
                     if model then
@@ -934,6 +935,7 @@ local function startDumping(): ()
                     end
                 end
             end
+            RunService.Heartbeat:Wait()
         end
     end)
 end
