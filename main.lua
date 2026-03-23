@@ -1,6 +1,3 @@
--- For clearing up underline spam in Visual Studio Code
--- local getgenv, Iris, ESP, BetterLib, Get, FormatSemVer, makefolder, CEHGF, EXECUTOR_FILING_FUNCTIONS, EXECUTOR_FILING_ENABLED, FormatHours, CountList, deepCopy, ConfigLibrary, CancelLerpTeleport, LerpTeleport, Lerp, GetDurationFromDistance, writefile, isfile, readfile, listfiles
-
 local SCRIPT_NAME = "AnimationDumper"
 local SCRIPT_VERSION = {
     -- Semantic Versioning
