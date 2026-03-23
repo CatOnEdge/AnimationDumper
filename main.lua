@@ -957,11 +957,11 @@ local function saveGatheredAnimations(): boolean
         })
     end)
     if not success then
-        if err then
-            --print("Error saving animations: " .. tostring(err))
-        else
-            --print("Unknown error saving animations.")
-        end
+        -- if err then
+        --     --print("Error saving animations: " .. tostring(err))
+        -- else
+        --     --print("Unknown error saving animations.")
+        -- end
         return false
     end
     return true
@@ -1079,15 +1079,17 @@ Iris:Connect(function()
                     local button = Iris.Button({ "Save Gathered Animations" })
                     if button.clicked() then
                         isCurrentlyDownloading = true
-                        local success = saveGatheredAnimations()
-                        if success then
-                            downloadedSuccessfullyState:set(2)
-                            downloadPopup(10)
-                        else
-                            downloadedSuccessfullyState:set(3)
-                            downloadPopup(10)
-                        end
-                        isCurrentlyDownloading = false
+                        task.spawn(function()
+                            local success = saveGatheredAnimations()
+                            if success then
+                                downloadedSuccessfullyState:set(2)
+                                downloadPopup(10)
+                            else
+                                downloadedSuccessfullyState:set(3)
+                                downloadPopup(10)
+                            end
+                            isCurrentlyDownloading = false
+                        end)
                     end
                 else
                     Iris.Text({ "Currently downloading gathered animations, please wait..." })
