@@ -1112,12 +1112,10 @@ Iris:Connect(function()
                 Iris.Text({ "Failed to download gathered animations." })
             end
         end
-        if popupWindow.state.isOpened:get() == false then
-            downloadedPopupState:set(false)
-            downloadedPopupTimerMadeState:set(false)
-            downloadedSuccessfullyState:set(1)
-        end
         Iris.End()
+    else
+        downloadedPopupTimerMadeState:set(false)
+        downloadedSuccessfullyState:set(1)
     end
 
     if showRuntimeInfo.value then
