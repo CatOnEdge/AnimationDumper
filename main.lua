@@ -851,19 +851,19 @@ end
 local animMap = {}
 local infoMap = {}
 local mapCounter = 0
-local stealThread: thread? = nil
+local dumpThread: thread? = nil
 local startedTime = nil
 local lastUpdatedTime = nil
 local function stopDumping(): ()
-    if stealThread and coroutine.status(stealThread) ~= "dead" then
-        task.cancel(stealThread)
-        stealThread = nil
+    if dumpThread and coroutine.status(dumpThread) ~= "dead" then
+        task.cancel(dumpThread)
+        dumpThread = nil
     else
         warn("Not currently dumping animations!")
     end
 end
 local function startDumping(): ()
-    if stealThread and coroutine.status(stealThread) ~= "dead" then
+    if dumpThread and coroutine.status(dumpThread) ~= "dead" then
         warn("Already dumping animations!")
         return
     end
@@ -871,7 +871,7 @@ local function startDumping(): ()
     startedTime = os.time()
     lastUpdatedTime = os.time()
 
-    stealThread = task.spawn(function()
+    dumpThread = task.spawn(function()
         while RunService.Heartbeat:Wait() do
             lastUpdatedTime = os.time()
             for _, v in ipairs(workspace:GetDescendants()) do
@@ -1023,7 +1023,7 @@ Iris:Connect(function()
                 local beenDumpingFor = FormatHours(lastUpdatedTime - startedTime)
                 Iris.Text({ "Been Dumping For: " .. beenDumpingFor })
             end
-            if not stealThread or stealThread and coroutine.status(stealThread) == "dead" then
+            if not dumpThread or dumpThread and coroutine.status(dumpThread) == "dead" then
                 if Iris.Button({ "Start Dumping Animations" }).clicked() then
                     startDumping()
                 end
@@ -1047,7 +1047,7 @@ Iris:Connect(function()
                     local modelTree = Iris.Tree({ modelName })
                     if modelTree.state.isUncollapsed:get() then
                         for i: number, info in ipairs(listOfInfoUnderModel) do
-                            local infoHeader = `({i}): Id: {info["AnimationId"]} | Name: {info["Asset Name"]} | Animation Name: {info["Animation Name"]} | Track Name: {info["Track Name"]}`
+                            local infoHeader = `({i}): Id: {info["AnimationId"]} | [Names]: Asset: {info["Asset Name"]} | Animation: {info["Animation Name"]} | Track: {info["Track Name"]}`
                             local animTree = Iris.Tree({ infoHeader })
                             if animTree.state.isUncollapsed:get() then
                                 Iris.Text({ `AnimationId: {info["AnimationId"]}` })
