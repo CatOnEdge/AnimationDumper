@@ -854,17 +854,17 @@ local mapCounter = 0
 local stealThread: thread? = nil
 local startedTime = nil
 local lastUpdatedTime = nil
-local function stopStealing(): ()
+local function stopDumping(): ()
     if stealThread and coroutine.status(stealThread) ~= "dead" then
         task.cancel(stealThread)
         stealThread = nil
     else
-        warn("Not currently stealing animations!")
+        warn("Not currently dumping animations!")
     end
 end
-local function startStealing(): ()
+local function startDumping(): ()
     if stealThread and coroutine.status(stealThread) ~= "dead" then
-        warn("Already stealing animations!")
+        warn("Already dumping animations!")
         return
     end
 
@@ -998,7 +998,7 @@ end
 Iris:Connect(function()
     --Connected to RunService.Heartbeat (~60 FPS)
     local sessionTime = FormatHours(time())
-    local window = Iris.Window({"Animation Stealer by @Brycki404 (" .. ver .. ") " .. sessionTime}, {
+    local window = Iris.Window({"Animation Dumper by @Brycki404 (" .. ver .. ") " .. sessionTime}, {
         size = Iris.State(Vector2.new(600, 550));
         position = Iris.State(Vector2.new(100, 25));
         isOpened = showMainWindow;
@@ -1017,19 +1017,19 @@ Iris:Connect(function()
 
         mainMenuBar()
 
-        local stealingTree = Iris.Tree({ "Stealing" })
-        if stealingTree.state.isUncollapsed:get() then
+        local dumpingTree = Iris.Tree({ "Dumping" })
+        if dumpingTree.state.isUncollapsed:get() then
             if startedTime and lastUpdatedTime then
-                local beenStealingFor = FormatHours(lastUpdatedTime - startedTime)
-                Iris.Text({ "Been Stealing For: " .. beenStealingFor })
+                local beenDumpingFor = FormatHours(lastUpdatedTime - startedTime)
+                Iris.Text({ "Been Dumping For: " .. beenDumpingFor })
             end
             if not stealThread or stealThread and coroutine.status(stealThread) == "dead" then
-                if Iris.Button({ "Start Stealing Animations" }).clicked() then
-                    startStealing()
+                if Iris.Button({ "Start Dumping Animations" }).clicked() then
+                    startDumping()
                 end
             else
-                if Iris.Button({ "Stop Stealing Animations" }).clicked() then
-                    stopStealing()
+                if Iris.Button({ "Stop Dumping Animations" }).clicked() then
+                    stopDumping()
                 end
             end
         end
@@ -1105,6 +1105,9 @@ Iris:Connect(function()
         if popupWindow.state.isOpened:get() and popupWindow.state.isUncollapsed:get() then
             if downloadedSuccessfullyState:get() == 2 then
                 Iris.Text({ "Successfully downloaded gathered animations!" })
+                Iris.Separator()
+                Iris.Text({ "Check your workspace folder for the file: "})
+                Iris.Text({ `{DUMP_DIRECTORY_PATH}/{OutputModel.Name}.rbxmx` })
             elseif downloadedSuccessfullyState:get() == 3 then
                 Iris.Text({ "Failed to download gathered animations." })
             end
