@@ -1,6 +1,3 @@
--- For clearing up underline spam in Visual Studio Code
--- local getgenv, Iris, ESP, BetterLib, Get, FormatSemVer, makefolder, CEHGF, EXECUTOR_FILING_FUNCTIONS, EXECUTOR_FILING_ENABLED, FormatHours, CountList, deepCopy, ConfigLibrary, CancelLerpTeleport, LerpTeleport, Lerp, GetDurationFromDistance, writefile, isfile, readfile, listfiles
-
 local SCRIPT_NAME = "AnimationDumper"
 local SCRIPT_VERSION = {
     -- Semantic Versioning
@@ -120,27 +117,27 @@ end
 
 local function SaveIrisConfig(path: string)
     if not EXECUTOR_FILING_ENABLED then
-        warn("Cannot save config, executor does not support file functions.")
+        -- warn("Cannot save config, executor does not support file functions.")
         return
     end
 
     local ConfigTable = getIrisStatesRecursively(Config)
     if not ConfigTable then
-        warn("Failed to get config table.")
+        -- warn("Failed to get config table.")
         return
     end
     local success, err = pcall(function()
         ConfigLibrary:SaveConfig(path, ConfigTable)
     end)
     if not success and err then
-        warn("Error saving config: " .. tostring(err))
+        -- warn("Error saving config: " .. tostring(err))
     end
 end
 
 function setIrisStatesRecursively(IrisTable, Overwrite)
     for index, ovalue in pairs(Overwrite) do
         if ovalue == nil then
-            warn("What? This shouldn't be happening... Config value for " .. index .. " is nil, skipping this setting to avoid breaking it.")
+            -- warn("What? This shouldn't be happening... Config value for " .. index .. " is nil, skipping this setting to avoid breaking it.")
             continue
         end
         if index == "IS_IRIS_TABLE_STATE" then
@@ -188,7 +185,7 @@ function setIrisStatesRecursively(IrisTable, Overwrite)
                         setIrisStatesRecursively(IrisTable[index], temp)
                     end
                 else
-                    warn("Config value for " .. index .. " is not a table, but the current config value is a table. Skipping this setting to avoid breaking it.")
+                    -- warn("Config value for " .. index .. " is not a table, but the current config value is a table. Skipping this setting to avoid breaking it.")
                 end
             end
         end
@@ -198,7 +195,7 @@ end
 
 local function LoadIrisConfig(path: string)
     if not EXECUTOR_FILING_ENABLED then
-        warn("Cannot load config, executor does not support file functions.")
+        -- warn("Cannot load config, executor does not support file functions.")
         return
     end
 
@@ -207,14 +204,14 @@ local function LoadIrisConfig(path: string)
         ConfigTable = ConfigLibrary:LoadConfig(path)
     end)
     if not success and err then
-        warn("Error loading config: " .. tostring(err))
+        -- warn("Error loading config: " .. tostring(err))
     elseif success then
         -- Apply loaded config to current state
         local applySuccess, applyErr = pcall(function()
             setIrisStatesRecursively(Config, ConfigTable)
         end)
         if not applySuccess and applyErr then
-            warn("Error applying config: " .. tostring(applyErr))
+            -- warn("Error applying config: " .. tostring(applyErr))
         end
     end
 end
@@ -794,7 +791,7 @@ do
     end
 end
 
-saveinstance = (function
+saveinstance = (function()
     if game:GetService("RunService"):IsStudio() then return function() error("Cannot run in Roblox Studio!") end end
     local Params = {
         RepoURL = "https://raw.githubusercontent.com/luau/SynSaveInstance/main/",
@@ -824,7 +821,7 @@ local function getAnimationName(animationId: number): string
     if success and info and info.Name then
         return info.Name
     else
-        warn("Failed to get animation name:", info)
+        -- warn("Failed to get animation name:", info)
         return "UnknownAnimation"
     end
 end
@@ -834,7 +831,7 @@ local function extractId(str: string): string?
     if sub then
         return sub
     else
-        warn("Failed to extract ID from string:", str)
+        -- warn("Failed to extract ID from string:", str)
         return nil
     end
 end
@@ -858,12 +855,12 @@ local function stopDumping(): ()
         task.cancel(dumpThread)
         dumpThread = nil
     else
-        warn("Not currently dumping animations!")
+        -- warn("Not currently dumping animations!")
     end
 end
 local function startDumping(): ()
     if dumpThread and coroutine.status(dumpThread) ~= "dead" then
-        warn("Already dumping animations!")
+        -- warn("Already dumping animations!")
         return
     end
 
@@ -975,7 +972,7 @@ local downloadedSuccessfullyState = Iris.State(1) -- 1 = n/a, 2 = success, 3 = f
 local downloadedPopupTimerMadeState = Iris.State(false)
 local function downloadPopup(timeout: number?): ()
     if downloadedSuccessfullyState:get() == 1 then
-        warn("downloadPopup called but download result is n/a, this should not happen.")
+        -- warn("downloadPopup called but download result is n/a, this should not happen.")
         return
     end
     if not timeout then timeout = 3 end
