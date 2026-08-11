@@ -12,14 +12,14 @@ if not BetterLib then
     local OldGet = game.HttpGet or game.HttpGetAsync or nil
     assert(OldGet, "No HttpGet function found.")
     -- Load BetterLib first (if it's not already loaded), since every other loaded stuff will depend on it. If BetterLib fails to load, everything else won't work, but at least the error will be more informative.
-    loadstring(OldGet(game, "https://raw.githubusercontent.com/Brycki404/BetterLib/refs/heads/main/main.lua", true))()
+    loadstring(OldGet(game, "https://raw.githubusercontent.com/CatOnEdge/BetterLib/refs/heads/main/main.lua", true))()
 end
 -- Begin Script:
 
 -- Load Dependencies:
 
 if not Iris then
-    local IrisLoaderUrl = "https://raw.githubusercontent.com/Brycki404/Iris/refs/heads/main/loader.lua"
+    local IrisLoaderUrl = "https://raw.githubusercontent.com/CatOnEdge/Iris/refs/heads/main/loader.lua"
     genv.Iris = loadstring(Get(IrisLoaderUrl))()
 end
 
@@ -996,7 +996,7 @@ end
 Iris:Connect(function()
     --Connected to RunService.Heartbeat (~60 FPS)
     local sessionTime = FormatHours(time())
-    local window = Iris.Window({"Animation Dumper by @Brycki404 (" .. ver .. ") " .. sessionTime}, {
+    local window = Iris.Window({"Animation Dumper by @brycki (" .. ver .. ") " .. sessionTime}, {
         size = Iris.State(Vector2.new(600, 550));
         position = Iris.State(Vector2.new(100, 25));
         isOpened = showMainWindow;
