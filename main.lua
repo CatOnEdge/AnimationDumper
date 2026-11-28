@@ -3,7 +3,7 @@ local SCRIPT_VERSION = {
     -- Semantic Versioning
     Major = 1;
     Minor = 1;
-    Patch = 1;
+    Patch = 2;
 }
 
 local genv = getgenv()
@@ -794,7 +794,8 @@ end
 saveinstance = (function()
     if game:GetService("RunService"):IsStudio() then return function() error("Cannot run in Roblox Studio!") end end
     local Params = {
-        RepoURL = "https://raw.githubusercontent.com/luau/SynSaveInstance/main/",
+        --/rbxlx/UniversalSynSaveInstance/refs/heads/main
+        RepoURL = "https://raw.githubusercontent.com/rbxlx/UniversalSynSaveInstance/main/",
         SSI = "saveinstance",
     }
     local synsaveinstance = loadstring(Get(Params.RepoURL .. Params.SSI .. ".luau"), Params.SSI)()
@@ -996,7 +997,7 @@ end
 Iris:Connect(function()
     --Connected to RunService.Heartbeat (~60 FPS)
     local sessionTime = FormatHours(time())
-    local window = Iris.Window({"Animation Dumper by @brycki (" .. ver .. ") " .. sessionTime}, {
+    local window = Iris.Window({"Animation Dumper by @Brycki404 (" .. ver .. ") " .. sessionTime}, {
         size = Iris.State(Vector2.new(600, 550));
         position = Iris.State(Vector2.new(100, 25));
         isOpened = showMainWindow;
