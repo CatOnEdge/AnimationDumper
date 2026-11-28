@@ -791,26 +791,6 @@ do
     end
 end
 
-saveinstance = (function()
-    if game:GetService("RunService"):IsStudio() then return function() error("Cannot run in Roblox Studio!") end end
-    local Params = {
-        --/rbxlx/UniversalSynSaveInstance/refs/heads/main
-        RepoURL = "https://raw.githubusercontent.com/rbxlx/UniversalSynSaveInstance/main/",
-        SSI = "saveinstance",
-    }
-    local synsaveinstance = loadstring(Get(Params.RepoURL .. Params.SSI .. ".luau"), Params.SSI)()
-
-    local function wrappedsaveinstance(obj, filepath, options)
-        options["FilePath"] = filepath
-        --options["ReadMe"] = false
-        options["Object"] = obj
-        return synsaveinstance(options)
-    end
-
-    genv.saveinstance = wrappedsaveinstance
-    return wrappedsaveinstance
-end)()
-
 local MarketplaceService = game:GetService("MarketplaceService")
 
 local function getAnimationName(animationId: number): string
@@ -950,7 +930,7 @@ local function saveGatheredAnimations(): boolean
     local fileName: string = `{DUMP_DIRECTORY_PATH}/{modelName}`
 
     local success, err = pcall(function()
-        saveinstance(OutputModel, fileName, {
+        BetterLib.saveinstance(OutputModel, fileName, {
             noscripts = true;
             KillAllScripts = safeModeState:get();
             RemovePlayerCharacters = true;
