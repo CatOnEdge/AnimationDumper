@@ -930,7 +930,7 @@ local function saveGatheredAnimations(): boolean
     local fileName: string = `{DUMP_DIRECTORY_PATH}/{modelName}`
 
     local success, err = pcall(function()
-        BetterLib.saveinstance(OutputModel, fileName, {
+        BetterLib.synsaveinstance(OutputModel, fileName, {
             noscripts = true;
             KillAllScripts = safeModeState:get();
             RemovePlayerCharacters = true;
